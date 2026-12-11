@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hutchison Telecommunications - Prepaid to Postpaid Conversion</title>
+    
+    <!-- Libraries for PDF and Signature generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/4.1.7/signature_pad.umd.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .loading-overlay.active {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #FF6601;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #FF6601;
+            font-weight: 600;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .success-modal.active {
+            display: flex;
+        }
+        
+        .success-content {
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF6601 0%, #e55c00 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            animation: scaleIn 0.5s ease-out 0.2s both;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .success-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: #ffffff;
+        }
+        
+        .success-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #FF6601;
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .btn-ok {
+            background: linear-gradient(135deg, #FF6601 0%, #e55c00 100%);
+            color: #ffffff;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 102, 1, 0.3);
+        }
+        
+        .btn-ok:hover {
+            background: linear-gradient(135deg, #e55c00 0%, #cc5200 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 1, 0.4);
+        }
+        
+        .container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 102, 1, 0.15);
+            width: 100%;
+            max-width: 650px;
+            margin-top: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FF6601;
+        }
+        
+        .header h2 {
+            color: #FF6601;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        input[type="text"], input[type="tel"], select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        input[type="text"]:focus, input[type="tel"]:focus, select:focus {
+            outline: none;
+            border-color: #FF6601;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 102, 1, 0.1);
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FF6601' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+        
+        input[type="file"] {
+            padding: 12px;
+            border: 2px dashed #FF6601;
+            border-radius: 10px;
+            width: 100%;
+            background-color: #fff8f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="file"]:hover {
+            background-color: #fff0e8;
+            border-color: #e55c00;
+        }
+        
+        .nic-upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .nic-upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .nic-upload-box {
+            position: relative;
+        }
+        
+        .nic-upload-box label {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        
+        /* Signature Pad Styling */
+        #signaturePad {
+            border: 2px solid #FF6601;
+            border-radius: 10px;
+            width: 100%;
+            height: 160px;
+            cursor: crosshair;
+            background-color: #ffffff;
+            touch-action: none;
+            box-shadow: 0 2px 8px rgba(255, 102, 1, 0.1);
+        }
+        
+        .sig-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-clear {
+            padding: 8px 16px;
+            background: #ffffff;
+            border: 2px solid #FF6601;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #FF6601;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-clear:hover {
+            background: #FF6601;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #FF6601 0%, #e55c00 100%);
+            color: #ffffff;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 102, 1, 0.3);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-submit:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #e55c00 0%, #cc5200 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 1, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        .required {
+            color: #FF6601;
+            font-weight: bold;
+        }
+        
+        .consent-box {
+            background: linear-gradient(135deg, #fff8f5 0%, #ffffff 100%);
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #FF6601;
+            margin-bottom: 20px;
+        }
+        
+        .consent-box p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Letter Display Styling */
+        #letterDisplay {
+            display: none;
+            background: #ffffff;
+            padding: 60px;
+            max-width: 800px;
+            margin: 20px auto;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+            color: #000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        #letterDisplay .letter-date {
+            text-align: left;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-address {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-subject {
+            text-align: center;
+            text-decoration: underline;
+            font-size: 18px;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+        
+        #letterDisplay .letter-body {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-details {
+            margin: 20px 0 20px 30px;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-details li {
+            margin-bottom: 12px;
+        }
+        
+        #letterDisplay .letter-closing {
+            margin-top: 40px;
+        }
+        
+        #letterDisplay .letter-signature {
+            margin-top: 20px;
+            height: 80px;
+        }
+        
+        #letterDisplay .letter-name {
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-action {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-action::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-action:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-print {
+            background: linear-gradient(135deg, #FF6601 0%, #e55c00 100%);
+            color: #ffffff;
+        }
+        
+        .btn-print:hover {
+            background: linear-gradient(135deg, #e55c00 0%, #cc5200 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 102, 1, 0.3);
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, #FF6601 0%, #e55c00 100%);
+            color: #ffffff;
+        }
+        
+        .btn-download:hover {
+            background: linear-gradient(135deg, #e55c00 0%, #cc5200 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 102, 1, 0.3);
+        }
+        
+        .btn-submit-final {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: #ffffff;
+        }
+        
+        .btn-submit-final:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-back {
+            background: #ffffff;
+            color: #FF6601;
+            border: 2px solid #FF6601;
+        }
+        
+        .btn-back:hover {
+            background: #FF6601;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .action-buttons {
+                display: none !important;
+            }
+            #letterDisplay {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            #letterDisplay {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Generating Your Letter...</div>
+</div>
+
+<!-- Success Modal -->
+<div class="success-modal" id="successModal">
+    <div class="success-content">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+            </svg>
+        </div>
+        <h2 class="success-title">Thank You!</h2>
+        <p class="success-message">
+            Your application has been successfully submitted. We will process your request and contact you shortly.
+        </p>
+        <button class="btn-ok" onclick="closeSuccessModal()">OK</button>
+    </div>
+</div>
+
+<!-- Form Section -->
+<div class="container" id="formSection">
+    <div class="header">
+        <h2>Hutchison Telecommunications Lanka (Pvt) Ltd</h2>
+        <p>Request for Conversion of Prepaid Connection to Postpaid</p>
+    </div>
+
+    <form id="conversionForm">
+        <div class="form-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="nicNumber">National Identity Card (NIC) No. <span class="required">*</span></label>
+            <input type="text" id="nicNumber" placeholder="Enter NIC Number" required>
+        </div>
+
+        <div class="form-group">
+            <label for="mobileNumber">Mobile Number <span class="required">*</span></label>
+            <input type="tel" id="mobileNumber" placeholder="07X XXXXXXX" required>
+        </div>
+
+        <div class="form-group">
+            <label for="roamingPackage">Select Roaming Package <span class="required">*</span></label>
+            <select id="roamingPackage" required>
+                <option value="">-- Select a Roaming Package --</option>
+                <option value="Hutch Roaming Basic">Hutch Roaming Basic</option>
+                <option value="Hutch Roaming Standard">Hutch Roaming Standard</option>
+                <option value="Hutch Roaming Premium">Hutch Roaming Premium</option>
+                <option value="Hutch Roaming Ultimate">Hutch Roaming Ultimate</option>
+                <option value="Hutch International Pack">Hutch International Pack</option>
+                <option value="Hutch Global Connect">Hutch Global Connect</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Upload NIC <span class="required">*</span></label>
+            <div class="nic-upload-grid">
+                <div class="nic-upload-box">
+                    <label for="nicFront">NIC Front Side <span class="required">*</span></label>
+                    <input type="file" id="nicFront" accept="image/*" required>
+                </div>
+                <div class="nic-upload-box">
+                    <label for="nicBack">NIC Back Side <span class="required">*</span></label>
+                    <input type="file" id="nicBack" accept="image/*" required>
+                </div>
+            </div>
+            <p style="font-size: 12px; color: #777; margin-top: 8px;">Please upload clear photos of both sides of your NIC.</p>
+        </div>
+
+        <!-- Digital Signature Section -->
+        <div class="form-group">
+            <label>Digital Signature <span class="required">*</span></label>
+            <canvas id="signaturePad"></canvas>
+            <div class="sig-actions">
+                <button type="button" class="btn-clear" onclick="clearSignature()">Clear Signature</button>
+            </div>
+            <p style="font-size: 12px; color: #777; margin-top: 8px;">Sign above using your mouse or finger (on mobile).</p>
+        </div>
+
+        <div class="consent-box">
+            <p>
+                I hereby confirm that all the information provided above is true and accurate. I grant my consent to convert my existing prepaid mobile connection to a postpaid connection.
+            </p>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="generateLetter()">Generate Letter</button>
+    </form>
+</div>
+
+<!-- Letter Display Section -->
+<div id="letterDisplay">
+    <p class="letter-date" id="letterDate"></p>
+    
+    <div class="letter-address">
+        Customer Service Manager<br>
+        Hutchison Telecommunications Lanka(Pvt) Ltd<br>
+        Sri Lanka.
+    </div>
+    
+    <p>Dear Sir/Madam,</p>
+    
+    <div class="letter-subject">Request for Conversion of Prepaid Connection to Postpaid.</div>
+    
+    <div class="letter-body">
+        I, <strong><span id="letterName"></span></strong>, holder of National Identity Card No. <strong><span id="letterNic"></span></strong>, currently an active prepaid customer, hereby grant my consent to convert my existing prepaid mobile connection to a postpaid connection.
+    </div>
+    
+    <div class="letter-body">The details of the relevant mobile connection are as follows:</div>
+    
+    <ul class="letter-details">
+        <li>Mobile Number: <strong><span id="letterMobile"></span></strong></li>
+        <li>Selected Roaming Package: <strong><span id="letterPackage"></span></strong></li>
+    </ul>
+    
+    <div class="letter-body">
+        I hereby confirm that all the information provided above is true and accurate. I kindly request you to consider my application and take the necessary action.
+    </div>
+    
+    <p>Thank you.</p>
+    
+    <div class="letter-closing">
+        <p>Yours faithfully,</p>
+        <img id="letterSignature" class="letter-signature" src="" style="display: none;" />
+        <p class="letter-name"><span id="letterSignName"></span></p>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="action-buttons" id="actionButtons">
+    <button class="btn-action btn-print" onclick="printLetter()">Print Letter</button>
+    <button class="btn-action btn-download" onclick="downloadPDF()">Download PDF</button>
+    <button class="btn-action btn-submit-final" onclick="submitApplication()">Submit Application</button>
+    <button class="btn-action btn-back" onclick="goBack()">Back to Form</button>
+</div>
+
+<script>
+    // 1. Initialize Signature Pad
+    const canvas = document.getElementById('signaturePad');
+    const signaturePad = new SignaturePad(canvas, {
+        backgroundColor: 'rgb(255, 255, 255)',
+        penColor: 'rgb(0, 0, 0)'
+    });
+
+    function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        signaturePad.clear();
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function clearSignature() {
+        signaturePad.clear();
+    }
+
+    // 2. Generate Letter Function with Loading
+    function generateLetter() {
+        // Get Form Values
+        const fullName = document.getElementById('fullName').value.trim();
+        const nicNumber = document.getElementById('nicNumber').value.trim();
+        const mobileNumber = document.getElementById('mobileNumber').value.trim();
+        const roamingPackage = document.getElementById('roamingPackage').value;
+        const nicFront = document.getElementById('nicFront').files[0];
+        const nicBack = document.getElementById('nicBack').files[0];
+
+        // Validation
+        if (!fullName || !nicNumber || !mobileNumber || !roamingPackage) {
+            alert("Please fill all required fields before generating the letter.");
+            return;
+        }
+
+        if (!nicFront || !nicBack) {
+            alert("Please upload both front and back sides of your NIC.");
+            return;
+        }
+
+        if (signaturePad.isEmpty()) {
+            alert("Please provide your digital signature before generating the letter.");
+            return;
+        }
+
+        // Show Loading
+        document.getElementById('loadingOverlay').classList.add('active');
+
+        // Simulate processing time (1.5 seconds)
+        setTimeout(() => {
+            // Auto-fill Letter
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            
+            document.getElementById('letterDate').innerText = `${yyyy}/${mm}/${dd}`;
+            document.getElementById('letterName').innerText = fullName;
+            document.getElementById('letterNic').innerText = nicNumber;
+            document.getElementById('letterMobile').innerText = mobileNumber;
+            document.getElementById('letterPackage').innerText = roamingPackage;
+            document.getElementById('letterSignName').innerText = fullName;
+
+            // Inject Signature
+            const signatureImage = signaturePad.toDataURL('image/png');
+            const letterSigImg = document.getElementById('letterSignature');
+            letterSigImg.src = signatureImage;
+            letterSigImg.style.display = 'block';
+
+            // Hide Loading, Show Letter
+            document.getElementById('loadingOverlay').classList.remove('active');
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('letterDisplay').style.display = 'block';
+            document.getElementById('actionButtons').style.display = 'flex';
+        }, 1500);
+    }
+
+    // 3. Print Letter
+    function printLetter() {
+        window.print();
+    }
+
+    // 4. Download PDF with Loading
+    function downloadPDF() {
+        const element = document.getElementById('letterDisplay');
+        const nicNumber = document.getElementById('nicNumber').value.trim();
+        
+        // Show Loading
+        document.getElementById('loadingOverlay').classList.add('active');
+        document.querySelector('.loading-text').innerText = 'Preparing PDF Download...';
+        
+        const opt = {
+            margin:       [15, 15, 15, 15],
+            filename:     `Hutch_Postpaid_Request_${nicNumber}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(element).save().then(() => {
+            document.getElementById('loadingOverlay').classList.remove('active');
+            document.querySelector('.loading-text').innerText = 'Generating Your Letter...';
+        });
+    }
+
+    // 5. Submit Application
+    function submitApplication() {
+        // Show Loading
+        document.getElementById('loadingOverlay').classList.add('active');
+        document.querySelector('.loading-text').innerText = 'Submitting Application...';
+
+        // Simulate submission process (2 seconds)
+        setTimeout(() => {
+            document.getElementById('loadingOverlay').classList.remove('active');
+            document.querySelector('.loading-text').innerText = 'Generating Your Letter...';
+            
+            // Show Success Modal
+            document.getElementById('successModal').classList.add('active');
+        }, 2000);
+    }
+
+    // 6. Close Success Modal
+    function closeSuccessModal() {
+        document.getElementById('successModal').classList.remove('active');
+        
+        // Reset form
+        document.getElementById('formSection').style.display = 'block';
+        document.getElementById('letterDisplay').style.display = 'none';
+        document.getElementById('actionButtons').style.display = 'none';
+        
+        // Clear form
+        document.getElementById('conversionForm').reset();
+        signaturePad.clear();
+    }
+
+    // 7. Go Back to Form
+    function goBack() {
+        document.getElementById('formSection').style.display = 'block';
+        document.getElementById('letterDisplay').style.display = 'none';
+        document.getElementById('actionButtons').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
