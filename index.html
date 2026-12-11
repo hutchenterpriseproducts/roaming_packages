@@ -87,6 +87,7 @@
             justify-content: center;
             align-items: center;
             animation: fadeIn 0.3s ease-out;
+            padding: 20px;
         }
         
         .success-modal.active {
@@ -95,10 +96,11 @@
         
         .success-content {
             background: #ffffff;
-            padding: 50px;
+            padding: 40px 30px;
             border-radius: 20px;
             text-align: center;
             max-width: 500px;
+            width: 100%;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             animation: slideIn 0.5s ease-out;
         }
@@ -131,17 +133,17 @@
         }
         
         .success-title {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
             color: #FF6601;
             margin-bottom: 15px;
         }
         
         .success-message {
-            font-size: 16px;
+            font-size: 15px;
             color: #666;
             line-height: 1.6;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         
         .btn-ok {
@@ -155,6 +157,8 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(255, 102, 1, 0.3);
+            width: 100%;
+            max-width: 200px;
         }
         
         .btn-ok:hover {
@@ -203,7 +207,7 @@
         
         .header h2 {
             color: #FF6601;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 700;
             margin-bottom: 8px;
             letter-spacing: 0.5px;
@@ -211,7 +215,7 @@
         
         .header p {
             color: #666;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
         }
         
@@ -261,6 +265,7 @@
             background-color: #fff8f5;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-size: 13px;
         }
         
         input[type="file"]:hover {
@@ -272,12 +277,6 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-        }
-        
-        @media (max-width: 768px) {
-            .nic-upload-grid {
-                grid-template-columns: 1fr;
-            }
         }
         
         .nic-upload-box {
@@ -390,12 +389,13 @@
             line-height: 1.6;
         }
         
-        /* Letter Display Styling */
+        /* Letter Display Styling - Desktop */
         #letterDisplay {
             display: none;
             background: #ffffff;
             padding: 60px;
             max-width: 800px;
+            width: 100%;
             margin: 20px auto;
             font-family: 'Times New Roman', Times, serif;
             line-height: 1.8;
@@ -447,6 +447,7 @@
         #letterDisplay .letter-signature {
             margin-top: 20px;
             height: 80px;
+            max-width: 250px;
         }
         
         #letterDisplay .letter-name {
@@ -463,6 +464,10 @@
             margin-top: 30px;
             flex-wrap: wrap;
             animation: slideUp 0.5s ease-out;
+            max-width: 800px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
         }
         
         @keyframes slideUp {
@@ -477,16 +482,18 @@
         }
         
         .btn-action {
-            padding: 12px 28px;
+            padding: 12px 24px;
             border: none;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             position: relative;
             overflow: hidden;
+            flex: 1;
+            min-width: 140px;
         }
         
         .btn-action::before {
@@ -566,12 +573,248 @@
             }
         }
         
+        /* Tablet Responsive */
         @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
             .container {
                 padding: 25px;
+                margin-top: 10px;
             }
+            
+            .header h2 {
+                font-size: 20px;
+            }
+            
+            .header p {
+                font-size: 13px;
+            }
+            
+            .nic-upload-grid {
+                grid-template-columns: 1fr;
+            }
+            
             #letterDisplay {
                 padding: 30px;
+                margin: 15px auto;
+            }
+            
+            #letterDisplay .letter-subject {
+                font-size: 16px;
+                margin: 20px 0;
+            }
+            
+            #letterDisplay .letter-details {
+                margin: 15px 0 15px 20px;
+            }
+            
+            .btn-action {
+                padding: 11px 18px;
+                font-size: 13px;
+                min-width: 120px;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                margin-bottom: 20px;
+                padding-bottom: 15px;
+            }
+            
+            .header h2 {
+                font-size: 18px;
+            }
+            
+            .header p {
+                font-size: 12px;
+            }
+            
+            .form-group {
+                margin-bottom: 18px;
+            }
+            
+            label {
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+            
+            input[type="text"], input[type="tel"], select {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+            
+            input[type="file"] {
+                padding: 10px;
+                font-size: 12px;
+            }
+            
+            #signaturePad {
+                height: 140px;
+            }
+            
+            .btn-submit {
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+            
+            .consent-box {
+                padding: 15px;
+            }
+            
+            .consent-box p {
+                font-size: 12px;
+            }
+            
+            /* Letter Mobile Styles */
+            #letterDisplay {
+                padding: 20px 15px;
+                margin: 10px auto;
+                border-radius: 8px;
+                line-height: 1.6;
+            }
+            
+            #letterDisplay .letter-date {
+                font-size: 12px;
+                margin-bottom: 20px;
+            }
+            
+            #letterDisplay .letter-address {
+                font-size: 12px;
+                margin-bottom: 15px;
+                line-height: 1.5;
+            }
+            
+            #letterDisplay .letter-subject {
+                font-size: 14px;
+                margin: 20px 0;
+            }
+            
+            #letterDisplay .letter-body {
+                font-size: 12px;
+                margin-bottom: 15px;
+                text-align: justify;
+            }
+            
+            #letterDisplay .letter-details {
+                margin: 15px 0 15px 15px;
+                font-size: 12px;
+                padding-left: 0;
+            }
+            
+            #letterDisplay .letter-details li {
+                margin-bottom: 10px;
+                word-break: break-word;
+            }
+            
+            #letterDisplay .letter-closing {
+                margin-top: 25px;
+            }
+            
+            #letterDisplay .letter-signature {
+                height: 60px;
+                max-width: 180px;
+                margin-top: 15px;
+            }
+            
+            #letterDisplay .letter-name {
+                font-size: 12px;
+                margin-top: 20px;
+            }
+            
+            /* Action Buttons Mobile */
+            .action-buttons {
+                gap: 10px;
+                margin-top: 20px;
+                padding: 0 5px;
+            }
+            
+            .btn-action {
+                padding: 10px 12px;
+                font-size: 12px;
+                min-width: 0;
+                flex: 1 1 calc(50% - 10px);
+            }
+            
+            /* Success Modal Mobile */
+            .success-content {
+                padding: 30px 20px;
+            }
+            
+            .success-icon {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .success-icon svg {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .success-title {
+                font-size: 22px;
+            }
+            
+            .success-message {
+                font-size: 14px;
+            }
+            
+            .btn-ok {
+                padding: 11px 30px;
+                font-size: 15px;
+            }
+            
+            /* Loading Mobile */
+            .spinner {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .loading-text {
+                font-size: 16px;
+            }
+        }
+        
+        /* Very Small Mobile */
+        @media (max-width: 360px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h2 {
+                font-size: 16px;
+            }
+            
+            #letterDisplay {
+                padding: 15px 12px;
+            }
+            
+            #letterDisplay .letter-body,
+            #letterDisplay .letter-details,
+            #letterDisplay .letter-address,
+            #letterDisplay .letter-date,
+            #letterDisplay .letter-name {
+                font-size: 11px;
+            }
+            
+            #letterDisplay .letter-subject {
+                font-size: 13px;
+            }
+            
+            .btn-action {
+                font-size: 11px;
+                padding: 9px 10px;
             }
         }
     </style>
@@ -741,7 +984,6 @@
 
     // 2. Generate Letter Function with Loading
     function generateLetter() {
-        // Get Form Values
         const fullName = document.getElementById('fullName').value.trim();
         const nicNumber = document.getElementById('nicNumber').value.trim();
         const mobileNumber = document.getElementById('mobileNumber').value.trim();
@@ -749,7 +991,6 @@
         const nicFront = document.getElementById('nicFront').files[0];
         const nicBack = document.getElementById('nicBack').files[0];
 
-        // Validation
         if (!fullName || !nicNumber || !mobileNumber || !roamingPackage) {
             alert("Please fill all required fields before generating the letter.");
             return;
@@ -765,12 +1006,9 @@
             return;
         }
 
-        // Show Loading
         document.getElementById('loadingOverlay').classList.add('active');
 
-        // Simulate processing time (1.5 seconds)
         setTimeout(() => {
-            // Auto-fill Letter
             const today = new Date();
             const yyyy = today.getFullYear();
             const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -783,17 +1021,18 @@
             document.getElementById('letterPackage').innerText = roamingPackage;
             document.getElementById('letterSignName').innerText = fullName;
 
-            // Inject Signature
             const signatureImage = signaturePad.toDataURL('image/png');
             const letterSigImg = document.getElementById('letterSignature');
             letterSigImg.src = signatureImage;
             letterSigImg.style.display = 'block';
 
-            // Hide Loading, Show Letter
             document.getElementById('loadingOverlay').classList.remove('active');
             document.getElementById('formSection').style.display = 'none';
             document.getElementById('letterDisplay').style.display = 'block';
             document.getElementById('actionButtons').style.display = 'flex';
+            
+            // Scroll to top on mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }, 1500);
     }
 
@@ -807,7 +1046,6 @@
         const element = document.getElementById('letterDisplay');
         const nicNumber = document.getElementById('nicNumber').value.trim();
         
-        // Show Loading
         document.getElementById('loadingOverlay').classList.add('active');
         document.querySelector('.loading-text').innerText = 'Preparing PDF Download...';
         
@@ -827,16 +1065,12 @@
 
     // 5. Submit Application
     function submitApplication() {
-        // Show Loading
         document.getElementById('loadingOverlay').classList.add('active');
         document.querySelector('.loading-text').innerText = 'Submitting Application...';
 
-        // Simulate submission process (2 seconds)
         setTimeout(() => {
             document.getElementById('loadingOverlay').classList.remove('active');
             document.querySelector('.loading-text').innerText = 'Generating Your Letter...';
-            
-            // Show Success Modal
             document.getElementById('successModal').classList.add('active');
         }, 2000);
     }
@@ -844,15 +1078,12 @@
     // 6. Close Success Modal
     function closeSuccessModal() {
         document.getElementById('successModal').classList.remove('active');
-        
-        // Reset form
         document.getElementById('formSection').style.display = 'block';
         document.getElementById('letterDisplay').style.display = 'none';
         document.getElementById('actionButtons').style.display = 'none';
-        
-        // Clear form
         document.getElementById('conversionForm').reset();
         signaturePad.clear();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // 7. Go Back to Form
@@ -860,6 +1091,7 @@
         document.getElementById('formSection').style.display = 'block';
         document.getElementById('letterDisplay').style.display = 'none';
         document.getElementById('actionButtons').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
 
