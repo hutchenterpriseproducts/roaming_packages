@@ -389,85 +389,30 @@
             line-height: 1.6;
         }
         
-        /* Letter Display Styling - Desktop */
-        #letterDisplay {
+        /* Letter Wrapper - Contains buttons and letter */
+        .letter-wrapper {
             display: none;
-            background: #ffffff;
-            padding: 60px;
             max-width: 800px;
             width: 100%;
             margin: 20px auto;
-            font-family: 'Times New Roman', Times, serif;
-            line-height: 1.8;
-            color: #000;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
             animation: fadeIn 0.5s ease-out;
         }
         
-        #letterDisplay .letter-date {
-            text-align: left;
-            margin-bottom: 30px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        
-        #letterDisplay .letter-address {
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-        
-        #letterDisplay .letter-subject {
-            text-align: center;
-            text-decoration: underline;
-            font-size: 18px;
-            margin: 30px 0;
-            font-weight: bold;
-        }
-        
-        #letterDisplay .letter-body {
-            margin-bottom: 20px;
-            text-align: justify;
-            font-size: 14px;
-        }
-        
-        #letterDisplay .letter-details {
-            margin: 20px 0 20px 30px;
-            font-size: 14px;
-        }
-        
-        #letterDisplay .letter-details li {
-            margin-bottom: 12px;
-        }
-        
-        #letterDisplay .letter-closing {
-            margin-top: 40px;
-        }
-        
-        #letterDisplay .letter-signature {
-            margin-top: 20px;
-            height: 80px;
-            max-width: 250px;
-        }
-        
-        #letterDisplay .letter-name {
-            margin-top: 30px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        
-        /* Action Buttons */
+        /* Action Buttons - Now BEFORE the letter */
         .action-buttons {
-            display: none;
+            display: flex;
             justify-content: center;
             gap: 15px;
-            margin-top: 30px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
             animation: slideUp 0.5s ease-out;
-            max-width: 800px;
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
         }
         
         @keyframes slideUp {
@@ -559,6 +504,69 @@
             transform: translateY(-2px);
         }
         
+        /* Letter Display Styling */
+        #letterDisplay {
+            background: #ffffff;
+            padding: 60px;
+            width: 100%;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+            color: #000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        #letterDisplay .letter-date {
+            text-align: left;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-address {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-subject {
+            text-align: center;
+            text-decoration: underline;
+            font-size: 18px;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+        
+        #letterDisplay .letter-body {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-details {
+            margin: 20px 0 20px 30px;
+            font-size: 14px;
+        }
+        
+        #letterDisplay .letter-details li {
+            margin-bottom: 12px;
+        }
+        
+        #letterDisplay .letter-closing {
+            margin-top: 40px;
+        }
+        
+        #letterDisplay .letter-signature {
+            margin-top: 20px;
+            height: 80px;
+            max-width: 250px;
+        }
+        
+        #letterDisplay .letter-name {
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
         @media print {
             body {
                 background: white;
@@ -567,9 +575,12 @@
             .action-buttons {
                 display: none !important;
             }
+            .letter-wrapper {
+                margin: 0;
+            }
             #letterDisplay {
                 box-shadow: none;
-                margin: 0;
+                padding: 40px;
             }
         }
         
@@ -598,7 +609,6 @@
             
             #letterDisplay {
                 padding: 30px;
-                margin: 15px auto;
             }
             
             #letterDisplay .letter-subject {
@@ -614,6 +624,11 @@
                 padding: 11px 18px;
                 font-size: 13px;
                 min-width: 120px;
+            }
+            
+            .action-buttons {
+                padding: 15px;
+                gap: 10px;
             }
         }
         
@@ -680,7 +695,6 @@
             /* Letter Mobile Styles */
             #letterDisplay {
                 padding: 20px 15px;
-                margin: 10px auto;
                 border-radius: 8px;
                 line-height: 1.6;
             }
@@ -735,16 +749,18 @@
             
             /* Action Buttons Mobile */
             .action-buttons {
-                gap: 10px;
-                margin-top: 20px;
-                padding: 0 5px;
+                gap: 8px;
+                margin-bottom: 15px;
+                padding: 12px;
+                position: sticky;
+                top: 5px;
             }
             
             .btn-action {
                 padding: 10px 12px;
                 font-size: 12px;
                 min-width: 0;
-                flex: 1 1 calc(50% - 10px);
+                flex: 1 1 calc(50% - 8px);
             }
             
             /* Success Modal Mobile */
@@ -914,50 +930,53 @@
     </form>
 </div>
 
-<!-- Letter Display Section -->
-<div id="letterDisplay">
-    <p class="letter-date" id="letterDate"></p>
-    
-    <div class="letter-address">
-        Customer Service Manager<br>
-        Hutchison Telecommunications Lanka(Pvt) Ltd<br>
-        Sri Lanka.
+<!-- Letter Wrapper - Contains buttons and letter -->
+<div class="letter-wrapper" id="letterWrapper">
+    <!-- Action Buttons - NOW BEFORE THE LETTER -->
+    <div class="action-buttons" id="actionButtons">
+        <button class="btn-action btn-print" onclick="printLetter()">Print Letter</button>
+        <button class="btn-action btn-download" onclick="downloadPDF()">Download PDF</button>
+        <button class="btn-action btn-submit-final" onclick="submitApplication()">Submit Application</button>
+        <button class="btn-action btn-back" onclick="goBack()">Back to Form</button>
     </div>
     
-    <p>Dear Sir/Madam,</p>
-    
-    <div class="letter-subject">Request for Conversion of Prepaid Connection to Postpaid.</div>
-    
-    <div class="letter-body">
-        I, <strong><span id="letterName"></span></strong>, holder of National Identity Card No. <strong><span id="letterNic"></span></strong>, currently an active prepaid customer, hereby grant my consent to convert my existing prepaid mobile connection to a postpaid connection.
+    <!-- Letter Display Section -->
+    <div id="letterDisplay">
+        <p class="letter-date" id="letterDate"></p>
+        
+        <div class="letter-address">
+            Customer Service Manager<br>
+            Hutchison Telecommunications Lanka(Pvt) Ltd<br>
+            Sri Lanka.
+        </div>
+        
+        <p>Dear Sir/Madam,</p>
+        
+        <div class="letter-subject">Request for Conversion of Prepaid Connection to Postpaid.</div>
+        
+        <div class="letter-body">
+            I, <strong><span id="letterName"></span></strong>, holder of National Identity Card No. <strong><span id="letterNic"></span></strong>, currently an active prepaid customer, hereby grant my consent to convert my existing prepaid mobile connection to a postpaid connection.
+        </div>
+        
+        <div class="letter-body">The details of the relevant mobile connection are as follows:</div>
+        
+        <ul class="letter-details">
+            <li>Mobile Number: <strong><span id="letterMobile"></span></strong></li>
+            <li>Selected Roaming Package: <strong><span id="letterPackage"></span></strong></li>
+        </ul>
+        
+        <div class="letter-body">
+            I hereby confirm that all the information provided above is true and accurate. I kindly request you to consider my application and take the necessary action.
+        </div>
+        
+        <p>Thank you.</p>
+        
+        <div class="letter-closing">
+            <p>Yours faithfully,</p>
+            <img id="letterSignature" class="letter-signature" src="" style="display: none;" />
+            <p class="letter-name"><span id="letterSignName"></span></p>
+        </div>
     </div>
-    
-    <div class="letter-body">The details of the relevant mobile connection are as follows:</div>
-    
-    <ul class="letter-details">
-        <li>Mobile Number: <strong><span id="letterMobile"></span></strong></li>
-        <li>Selected Roaming Package: <strong><span id="letterPackage"></span></strong></li>
-    </ul>
-    
-    <div class="letter-body">
-        I hereby confirm that all the information provided above is true and accurate. I kindly request you to consider my application and take the necessary action.
-    </div>
-    
-    <p>Thank you.</p>
-    
-    <div class="letter-closing">
-        <p>Yours faithfully,</p>
-        <img id="letterSignature" class="letter-signature" src="" style="display: none;" />
-        <p class="letter-name"><span id="letterSignName"></span></p>
-    </div>
-</div>
-
-<!-- Action Buttons -->
-<div class="action-buttons" id="actionButtons">
-    <button class="btn-action btn-print" onclick="printLetter()">Print Letter</button>
-    <button class="btn-action btn-download" onclick="downloadPDF()">Download PDF</button>
-    <button class="btn-action btn-submit-final" onclick="submitApplication()">Submit Application</button>
-    <button class="btn-action btn-back" onclick="goBack()">Back to Form</button>
 </div>
 
 <script>
@@ -1028,8 +1047,7 @@
 
             document.getElementById('loadingOverlay').classList.remove('active');
             document.getElementById('formSection').style.display = 'none';
-            document.getElementById('letterDisplay').style.display = 'block';
-            document.getElementById('actionButtons').style.display = 'flex';
+            document.getElementById('letterWrapper').style.display = 'block';
             
             // Scroll to top on mobile
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1079,8 +1097,7 @@
     function closeSuccessModal() {
         document.getElementById('successModal').classList.remove('active');
         document.getElementById('formSection').style.display = 'block';
-        document.getElementById('letterDisplay').style.display = 'none';
-        document.getElementById('actionButtons').style.display = 'none';
+        document.getElementById('letterWrapper').style.display = 'none';
         document.getElementById('conversionForm').reset();
         signaturePad.clear();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1089,8 +1106,7 @@
     // 7. Go Back to Form
     function goBack() {
         document.getElementById('formSection').style.display = 'block';
-        document.getElementById('letterDisplay').style.display = 'none';
-        document.getElementById('actionButtons').style.display = 'none';
+        document.getElementById('letterWrapper').style.display = 'none';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
